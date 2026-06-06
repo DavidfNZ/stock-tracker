@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header__brand">
+        <div class="header__logo" aria-hidden="true">◈</div>
+        <div>
+          <h1>Stock Tracker</h1>
+          <p class="header__tagline">Recommendations &amp; watchlist</p>
+        </div>
+      </div>
+      <button type="button" class="btn btn--ghost" id="refreshBtn" title="Refresh all data">
+        <span class="btn__icon">↻</span> Refresh
+      </button>
+    </header>
+
+    <section class="add-section card">
+      <h2>Add to watchlist</h2>
+      <form id="addForm" class="add-form" autocomplete="off">
+        <div class="add-form__field">
+          <label for="symbolInput">Stock code</label>
+          <input
+            type="text"
+            id="symbolInput"
+            placeholder="e.g. AAPL, MSFT, TSLA"
+            maxlength="10"
+            required
+            spellcheck="false"
+          />
+        </div>
+        <button type="submit" class="btn btn--primary" id="addBtn">Add stock</button>
+      </form>
+      <p class="add-form__hint">Enter a ticker symbol (NYSE, NASDAQ, etc.)</p>
+      <div id="addError" class="message message--error" hidden></div>
+    </section>
+
+    <main class="grid">
+      <section class="card" aria-labelledby="watchlistTitle">
+        <div class="card__header">
+          <h2 id="watchlistTitle">Your watchlist</h2>
+          <span class="badge" id="watchlistCount">0 stocks</span>
+        </div>
+        <div id="watchlistEmpty" class="empty-state">
+          <p>No stocks tracked yet.</p>
+          <p class="empty-state__sub">Add a stock code above to get started.</p>
+        </div>
+        <div id="watchlist" class="stock-list" hidden></div>
+      </section>
+
+      <section class="card" aria-labelledby="recsTitle">
+        <div class="card__header">
+          <h2 id="recsTitle">Recommended picks</h2>
+          <span class="badge badge--accent">Updated live</span>
+        </div>
+        <div id="recsLoading" class="loading">Loading recommendations…</div>
+        <div id="recsEmpty" class="empty-state" hidden>
+          <p>Could not load recommendations.</p>
+        </div>
+        <div id="recommendations" class="stock-list" hidden></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Data sourced from Yahoo Finance. Not financial advice.</p>
+      <p id="lastUpdated"></p>
+    </footer>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
